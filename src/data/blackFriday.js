@@ -51,6 +51,7 @@ export const LABS_BF = {
 export const CURSOS_BF = {
   'imersao-nutricao-bariatrica': { tema: 'Nutrição Bariátrica', palestrante: 'Ana Paula Mendonça', capa: CDN + 'ba4c05ed-736d-4cdc-a669-418aabfa93b2.png' },
   'laminas-atendimento-bariatrico': { tema: 'Lâminas de Atendimento Bariátrico', capa: CDN + 'f90263d4-a2dd-4e21-916e-57503fbb3c40.jpg' },
+  'nutricao-precisao': { tema: 'Nutrição de Precisão', capa: CDN + '28d92796-7511-478f-a902-89415304ddf7.jpg' },
 };
 
 // Preço com o cupom, por slug (espelha a coluna `precos` do cupom no n8n).
@@ -58,5 +59,6 @@ const PRECOS_CUPOM = {
   ...Object.fromEntries(Object.keys(KITS_BF).map((s) => [s, PRECO_CUPOM_KIT_CENTS])),
   'laminas-atendimento-bariatrico': 8350,
   'imersao-nutricao-bariatrica': 26700,
+  'nutricao-precisao': 31500,
 };
 export const precoCupomDe = (slug) => PRECOS_CUPOM[slug] ?? PRECO_CUPOM_CENTS;
