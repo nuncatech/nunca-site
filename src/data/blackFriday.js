@@ -24,6 +24,8 @@ export const KITS_BF = {
   'kit-completo-bariatrica': { tema: 'Bariátrica', capa: CDN + '950c4bf7-858e-4431-a76b-6c21fa274c37.jpg' },
   'kit-completo-cardiopatias': { tema: 'Cardiopatias', capa: CDN + '868989f0-af1f-4443-a31f-7158a485a003.jpg' },
   'kit-completo-tea-tdah': { tema: 'TEA e TDAH na Infância', capa: CDN + '5db1628b-a3f5-4ef5-90aa-47e3f0bbface.jpg' },
+  'kit-completo-alergias': { tema: 'Alergias e Intolerâncias Alimentares', capa: CDN + 'c25e265e-f4eb-43cf-868e-56364cc8a679.jpg' },
+  'kit-completo-glp1': { tema: 'Análogos de GLP1', capa: CDN + 'ae1666db-33c8-4e28-8822-dc8334a595ea.jpg' },
 };
 
 export const LABS_BF = {
