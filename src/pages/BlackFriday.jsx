@@ -5,7 +5,7 @@ import { Check, ShoppingCart, Tag, X, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import useNoIndex from '@/hooks/useNoIndex';
 import { Aviso, Formulario, PixPagamento } from '@/components/checkout/CheckoutParts';
-import { LABS_BF, KITS_BF, BF_NO_AR, precoCupomDe } from '@/data/blackFriday';
+import { LABS_BF, KITS_BF, CURSOS_BF, BF_NO_AR, precoCupomDe } from '@/data/blackFriday';
 import {
   api, formatBRL, loadCarrinho, saveCarrinho, toggleItem, totalCarrinho, clearPendingPix, loadPendingPix,
 } from '@/lib/checkout';
@@ -136,6 +136,7 @@ export default function BlackFriday() {
   const encerrada = itens && itens.length === 0;
   const labs = useMemo(() => (itens || []).filter((i) => LABS_BF[i.slug]), [itens]);
   const kits = useMemo(() => (itens || []).filter((i) => KITS_BF[i.slug]), [itens]);
+  const cursos = useMemo(() => (itens || []).filter((i) => CURSOS_BF[i.slug]), [itens]);
 
   const produto = useMemo(() => ({
     slug: 'carrinho',
@@ -164,11 +165,12 @@ export default function BlackFriday() {
         <header className="mb-8 max-w-2xl">
           <p className="text-xs uppercase tracking-wide text-accent dark:text-accent-dark">Black Friday NUNCA</p>
           <h1 className="mt-2 text-3xl sm:text-4xl font-serif font-bold text-primary dark:text-primary-dark">
-            Labs online por R$ 15 · Kits por R$ 35
+            Labs a R$ 15, kits a R$ 35 e cursos com desconto
           </h1>
           <p className="mt-3 text-foreground/80 dark:text-foreground-dark/80">
-            Monte seu carrinho com o que quiser e pague tudo de uma vez, por PIX ou cartão. Cada lab online (reprise) dá acesso
-            à gravação e aos materiais por 30 dias a partir da compra. Os kits completão são materiais profissionais para consultar no dia a dia.
+            Monte seu carrinho com o que quiser e pague tudo de uma vez, por PIX ou cartão. O cupom BLACKFRIDAY entra sozinho:
+            labs online (reprise) a R$ 15, kits completão a R$ 35 e cursos com desconto. O lab online dá acesso à gravação e aos
+            materiais por 30 dias; os kits completão são materiais profissionais para consultar no dia a dia.
           </p>
           <p className="mt-2 text-sm text-foreground/70 dark:text-foreground-dark/70">Promoção válida até 30/11/2026.</p>
         </header>
@@ -206,6 +208,19 @@ export default function BlackFriday() {
                   <ul className="grid sm:grid-cols-2 gap-4">
                     {labs.map((it) => (
                       <Card key={it.slug} item={{ ...it, ...(LABS_BF[it.slug] || {}), descricao: 'Gravação + materiais por 30 dias' }}
+                        selecionado={selecionados.includes(it.slug)}
+                        onToggle={(s) => setSelecionados((x) => toggleItem(x, s))} />
+                    ))}
+                  </ul>
+                </section>
+              )}
+              {cursos.length > 0 && (
+                <section>
+                  <h2 className="mb-1 font-serif text-2xl font-bold text-foreground dark:text-foreground-dark">Cursos</h2>
+                  <p className="mb-4 text-sm text-foreground/70 dark:text-foreground-dark/70">Imersão e ferramentas com desconto da Black Friday.</p>
+                  <ul className="grid sm:grid-cols-2 gap-4">
+                    {cursos.map((it) => (
+                      <Card key={it.slug} item={{ ...it, ...(CURSOS_BF[it.slug] || {}), descricao: it.slug.includes('laminas') ? '27 aulas · 8 módulos' : '' }}
                         selecionado={selecionados.includes(it.slug)}
                         onToggle={(s) => setSelecionados((x) => toggleItem(x, s))} />
                     ))}

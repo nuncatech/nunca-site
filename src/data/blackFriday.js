@@ -6,9 +6,8 @@ export const BF_NO_AR = true;
 
 // Preço de cada lab com o cupom BLACKFRIDAY (aba `cupons`: tipo preco_item, valor 15).
 export const PRECO_CUPOM_CENTS = 1500;
-// Kits completão: preço próprio no cupom (aba `cupons`, coluna `precos`: 35 por kit).
+// Kits completão e cursos têm preço próprio (aba `cupons`, coluna `precos`).
 export const PRECO_CUPOM_KIT_CENTS = 3500;
-export const precoCupomDe = (slug) => (KITS_BF[slug] ? PRECO_CUPOM_KIT_CENTS : PRECO_CUPOM_CENTS);
 
 const CDN = 'https://cdn.cativalab.digital/gruponunca/files/';
 
@@ -47,3 +46,17 @@ export const LABS_BF = {
   'lab-presencial-outubro': { tema: 'Nutrição na Oncologia', palestrante: 'Ariana Ferrari', capa: CDN + '6874ceff-72ca-4aac-b99a-abe03549c9dd.jpg' },
   'lab-online-outubro': { tema: 'Manejo Nutricional no Lipedema', palestrante: 'Fer Altimari', capa: CDN + 'b316508f-7144-4fbd-9eca-19be8b9780b8.jpg' },
 };
+
+// Cursos que entram na campanha (o Mini Curso Bariátrica é o produto `imersao-nutricao-bariatrica`).
+export const CURSOS_BF = {
+  'imersao-nutricao-bariatrica': { tema: 'Nutrição Bariátrica', palestrante: 'Ana Paula Mendonça', capa: CDN + 'ba4c05ed-736d-4cdc-a669-418aabfa93b2.png' },
+  'laminas-atendimento-bariatrico': { tema: 'Lâminas de Atendimento Bariátrico', capa: CDN + 'f90263d4-a2dd-4e21-916e-57503fbb3c40.jpg' },
+};
+
+// Preço com o cupom, por slug (espelha a coluna `precos` do cupom no n8n).
+const PRECOS_CUPOM = {
+  ...Object.fromEntries(Object.keys(KITS_BF).map((s) => [s, PRECO_CUPOM_KIT_CENTS])),
+  'laminas-atendimento-bariatrico': 8350,
+  'imersao-nutricao-bariatrica': 26700,
+};
+export const precoCupomDe = (slug) => PRECOS_CUPOM[slug] ?? PRECO_CUPOM_CENTS;
