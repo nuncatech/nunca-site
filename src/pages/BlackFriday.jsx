@@ -5,7 +5,7 @@ import { Check, ShoppingCart, Tag, X, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import useNoIndex from '@/hooks/useNoIndex';
 import { Aviso, Formulario, PixPagamento } from '@/components/checkout/CheckoutParts';
-import { LABS_BF, KITS_BF, CURSOS_BF, BF_NO_AR, precoCupomDe } from '@/data/blackFriday';
+import { LABS_BF, KITS_BF, CURSOS_BF, BF_NO_AR, BF_ENCERRADA, precoCupomDe } from '@/data/blackFriday';
 import {
   api, formatBRL, loadCarrinho, saveCarrinho, toggleItem, totalCarrinho, clearPendingPix, loadPendingPix,
 } from '@/lib/checkout';
@@ -113,6 +113,7 @@ export default function BlackFriday() {
   }, [finalizando]);
 
   useEffect(() => {
+    if (BF_ENCERRADA) return undefined;
     let vivo = true;
     api.colecao(COLECAO)
       .then((r) => { if (vivo) setItens(r.itens || []); })
@@ -152,6 +153,18 @@ export default function BlackFriday() {
         <div className="max-w-xl mx-auto">
           <PixPagamento slug={SLUG_CARRINHO} produto={produto} pedido={pix}
             onNovo={() => { clearPendingPix(SLUG_CARRINHO); setPix(null); setFinalizando(false); }} />
+        </div>
+      </div>
+    );
+  }
+
+  // Depois do `pix` acima: quem já tinha gerado um PIX ainda enxerga o próprio pagamento.
+  if (BF_ENCERRADA) {
+    return (
+      <div className="min-h-screen pt-24 pb-16 px-4 sm:px-6 bg-background dark:bg-background-dark">
+        <div className="max-w-2xl mx-auto">
+          <h1 className="mb-6 text-3xl sm:text-4xl font-serif font-bold text-primary dark:text-primary-dark">Black Friday NUNCA</h1>
+          <Aviso tipo="info" titulo="A Black Friday acabou">Obrigado por participar. Fique de olho nos próximos labs.</Aviso>
         </div>
       </div>
     );
