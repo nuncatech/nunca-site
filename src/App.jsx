@@ -13,16 +13,17 @@ import AppRedirect from './pages/AppRedirect';
 import Checkout from './pages/Checkout';
 import Pagamentos from './pages/Pagamentos';
 import BlackFriday from './pages/BlackFriday';
-import BannerBlackFriday from './components/BannerBlackFriday';
-import useBannerBlackFriday from './hooks/useBannerBlackFriday';
+import Xmas from './pages/Xmas';
+import BannerCampanha from './components/BannerCampanha';
+import useFaixaCampanha from './hooks/useFaixaCampanha';
 
-// Layout dentro do Router para saber se a faixa da Black Friday está na tela:
+// Layout dentro do Router para saber se a faixa de campanha está na tela:
 // quando está, Header e conteúdo descem a altura dela (a faixa é fixa no topo).
 function Layout() {
-  const faixaBF = useBannerBlackFriday();
+  const faixaBF = !!useFaixaCampanha();
   return (
     <div className="min-h-screen flex flex-col bg-background dark:bg-background-dark transition-colors duration-300">
-      <BannerBlackFriday />
+      <BannerCampanha />
       <Header />
       <main className={faixaBF ? 'flex-grow pt-9' : 'flex-grow'}>
         <Routes>
@@ -37,6 +38,7 @@ function Layout() {
           <Route path="/checkout/:slug" element={<Checkout />} />
           <Route path="/pagamentos" element={<Pagamentos />} />
           <Route path="/black-friday" element={<BlackFriday />} />
+          <Route path="/xmas" element={<Xmas />} />
         </Routes>
       </main>
       <Footer />

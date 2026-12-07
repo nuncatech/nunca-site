@@ -7,6 +7,14 @@
 export const BF_NO_AR = false;
 export const BF_ENCERRADA = true;
 
+// Dados da faixa do topo (regra em lib/campanha.js).
+export const BF = {
+  noAr: BF_NO_AR,
+  fim: '2026-11-30T23:59:59-03:00',
+  rota: '/black-friday',
+  faixa: 'Black Friday NUNCA: labs por R$ 15 cada · até 30/11',
+};
+
 // Preço de cada lab com o cupom BLACKFRIDAY (aba `cupons`: tipo preco_item, valor 15).
 export const PRECO_CUPOM_CENTS = 1500;
 // Kits completão e cursos têm preço próprio (aba `cupons`, coluna `precos`).
