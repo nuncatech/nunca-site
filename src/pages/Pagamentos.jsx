@@ -4,6 +4,8 @@ import PropTypes from 'prop-types';
 import { Check, Copy, CreditCard, ExternalLink, Loader2, QrCode, AlertCircle } from 'lucide-react';
 import useNoIndex from '@/hooks/useNoIndex';
 import { api, formatBRL } from '@/lib/checkout';
+import { campanhaNoAr } from '@/lib/campanha';
+import { XMAS } from '@/data/xmas';
 
 /**
  * Página interna (sem link no site): lista as páginas de pagamento para testar e compartilhar.
@@ -110,6 +112,13 @@ export default function Pagamentos() {
           Para aplicar cupom no link, adicione <code className="px-1 rounded bg-foreground/5">?cupom=CODIGO</code>.
         </p>
         <Secao titulo="Produtos" slugs={PRODUTOS} />
+        {campanhaNoAr(XMAS) && (
+          <section className="mt-10">
+            <h2 className="text-lg font-serif font-bold text-foreground dark:text-foreground-dark">Carrinho da Xmas Sale</h2>
+            <p className="mt-1 text-sm text-foreground/70 dark:text-foreground-dark/70">Vários itens num pagamento só, até 25/12. Link para compartilhar:</p>
+            <p className="mt-3"><Link to={XMAS.rota} className="text-accent dark:text-accent-dark underline">{XMAS.rota}</Link></p>
+          </section>
+        )}
         <Secao titulo="Testes" dica="Não divulgar. PIX de R$ 1 e cartão de R$ 5, para testar o fluxo ponta a ponta." slugs={TESTES} />
       </div>
     </div>

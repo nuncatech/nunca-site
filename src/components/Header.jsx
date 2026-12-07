@@ -2,12 +2,12 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import ThemeToggle from './ThemeToggle';
-import useBannerBlackFriday from '@/hooks/useBannerBlackFriday';
+import useFaixaCampanha from '@/hooks/useFaixaCampanha';
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
-  const faixaBF = useBannerBlackFriday();
+  const faixaBF = !!useFaixaCampanha();
 
   useEffect(() => {
     const handleScroll = () => {
