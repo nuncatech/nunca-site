@@ -23,18 +23,18 @@ test('faixa do topo: Xmas no ar, escondida na própria página e no checkout; BF
   assert.equal(faixaAtiva([BF, XMAS], '/', em('2026-12-26T09:00:00-03:00')), null);
 });
 
-test('Xmas: itens da Black Friday sem Nutrição de Precisão nem labs presenciais', () => {
+test('Xmas: itens da Black Friday sem Nutrição de Precisão, Lâminas nem labs presenciais', () => {
   assert.equal(Object.keys(LABS_XMAS).length, 8);
   assert.ok(Object.keys(LABS_XMAS).every((s) => s.startsWith('lab-online-')));
   assert.equal(Object.keys(KITS_XMAS).length, 12);
-  assert.deepEqual(Object.keys(CURSOS_XMAS).sort(), ['imersao-nutricao-bariatrica', 'laminas-atendimento-bariatrico']);
+  assert.deepEqual(Object.keys(CURSOS_XMAS), ['imersao-nutricao-bariatrica']);
+  assert.equal(CURSOS_XMAS['laminas-atendimento-bariatrico'], undefined);
   assert.equal(CURSOS_XMAS['nutricao-precisao'], undefined);
 });
 
-test('Xmas: preços com o cupom (labs R$ 15, kits R$ 35, cursos com preço próprio)', () => {
+test('Xmas: preços com o cupom (labs R$ 15, kits R$ 35, Imersão R$ 267)', () => {
   assert.equal(precoCupomXmas('lab-online-maio'), 1500);
   assert.equal(precoCupomXmas('kit-completo-glp1'), 3500);
-  assert.equal(precoCupomXmas('laminas-atendimento-bariatrico'), 8350);
   assert.equal(precoCupomXmas('imersao-nutricao-bariatrica'), 26700);
   const itens = [
     { slug: 'lab-online-maio', precoCents: 3000 },

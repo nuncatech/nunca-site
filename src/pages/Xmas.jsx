@@ -11,8 +11,7 @@ import { XMAS, LABS_XMAS, KITS_XMAS, CURSOS_XMAS, precoCupomXmas } from '@/data/
 const SECOES = [
   { id: 'labs', titulo: 'Labs online · R$ 15 cada', mapa: LABS_XMAS, descricao: () => 'Gravação + materiais por 30 dias' },
   {
-    id: 'cursos', titulo: 'Cursos', subtitulo: 'Imersão e ferramentas com desconto de Natal.', mapa: CURSOS_XMAS,
-    descricao: (slug) => (slug.includes('laminas') ? '27 aulas · 8 módulos' : ''),
+    id: 'cursos', titulo: 'Cursos', subtitulo: 'Imersão com desconto de Natal.', mapa: CURSOS_XMAS,
   },
   {
     id: 'kits', titulo: 'Kits completão · R$ 35 cada', mapa: KITS_XMAS, descricao: () => 'Materiais profissionais · acesso permanente',
